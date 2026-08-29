@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Traffic-Issue-Project
 
-## Getting Started
+Confidential web system (**Marconza Traffic Command**) for **traffic police operations**: incident reporting, identity verification, fines and payments, encrypted messaging, and a command dashboard.
 
-First, run the development server:
+Mapped from the Marconza Communities Organization RFP (web + mobile-ready architecture) onto a traffic-issue workflow.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo accounts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Password for all seeded users: `Marconza1!`
 
-## Learn More
+OTP code (demo): `482910`
 
-To learn more about Next.js, take a look at the following resources:
+| Role | Email |
+| --- | --- |
+| Citizen | citizen@marconza.org |
+| Officer | officer@marconza.org |
+| Admin | admin@marconza.org |
+| Ihame Trust LTD | ihame@marconza.org |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What is included
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Citizen registration with OTP, profile, and document queue
+- Incident dockets (accidents, reckless driving, parking, hazards, DUI)
+- Officer fine issue and citizen payment (EcoCash / OneMoney / bank / card demo)
+- Encrypted-style messaging between verified users
+- Admin user management, verification desk, analytics, audit log, settings
+- Role-based access (citizen, officer, Ihame Trust LTD, administrator)
 
-## Deploy on Vercel
+Data is stored in `data/store.json` (created on first run). Payments are simulated.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, Tailwind CSS 4. Designed so a later React Native / Flutter client can share the same records and APIs.
